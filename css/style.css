@@ -1,0 +1,552 @@
+/* =========================================================
+   KLIKERO – arkusz stylów (CSS)
+   CSS opisuje WYGLĄD strony: kolory, czcionki, odstępy, układ.
+   ========================================================= */
+
+/* ---------- 1. ZMIENNE (kolory i ustawienia w jednym miejscu) ----------
+   Gdy zechcesz zmienić kolor firmowy, wystarczy zmienić go TUTAJ,
+   a zmieni się na całej stronie. */
+:root {
+  --turkus: #018689;         /* kolor z logo */
+  --turkus-ciemny: #016a6c;  /* do efektu po najechaniu myszką */
+  --turkus-jasny: #e6f4f4;   /* delikatne tło */
+
+  /* Kolor akcentu – tylko dla najważniejszych przycisków (kontakt).
+     Pomarańcz jest "przeciwieństwem" turkusu na kole barw, więc mocno przyciąga wzrok. */
+  --akcent: #d14d0b;
+  --akcent-ciemny: #b03f08;  /* do efektu po najechaniu myszką */
+  --czarny: #0e1617;
+  --szary: #5b6b6c;
+  --bialy: #ffffff;
+  --tlo: #f7fafa;
+
+  --zaokraglenie: 14px;
+  --cien: 0 10px 30px rgba(1, 134, 137, 0.12);
+}
+
+/* ---------- 2. PODSTAWY ---------- */
+* {
+  box-sizing: border-box;   /* łatwiejsze liczenie rozmiarów elementów */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;  /* płynne przewijanie po kliknięciu w menu */
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  color: var(--czarny);
+  background: var(--tlo);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: 1.2rem; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 1.5rem; }
+h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+
+/* Kontener: ogranicza szerokość treści i centruje ją */
+.kontener {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Mały napis nad tytułami sekcji */
+.nadtytul {
+  color: var(--turkus);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+
+.akcent {
+  color: var(--turkus);
+}
+
+/* ---------- 3. PRZYCISKI ---------- */
+.przycisk {
+  display: inline-block;
+  background: var(--turkus);
+  color: var(--bialy);
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 2px solid var(--turkus);
+  transition: background 0.2s, transform 0.2s;  /* płynna animacja */
+}
+
+.przycisk:hover {               /* :hover = gdy najedziesz myszką */
+  background: var(--turkus-ciemny);
+  border-color: var(--turkus-ciemny);
+  transform: translateY(-2px);
+}
+
+.przycisk--maly { padding: 8px 20px; }
+
+/* Przycisk w kolorze akcentu (pomarańczowy) – tylko najważniejsze wezwania do kontaktu */
+.przycisk--akcent {
+  background: var(--akcent);
+  border-color: var(--akcent);
+}
+.przycisk--akcent:hover {
+  background: var(--akcent-ciemny);
+  border-color: var(--akcent-ciemny);
+}
+
+.przycisk--obrys {
+  background: transparent;
+  color: var(--turkus);
+}
+.przycisk--obrys:hover { color: var(--bialy); }
+
+.przycisk--bialy {
+  background: var(--bialy);
+  color: var(--turkus);
+  border-color: var(--bialy);
+}
+.przycisk--bialy:hover {
+  background: var(--czarny);
+  border-color: var(--czarny);
+  color: var(--bialy);
+}
+
+/* ---------- 4. NAGŁÓWEK ---------- */
+.naglowek {
+  position: fixed;    /* nagłówek "unosi się" nad stroną i zostaje u góry przy przewijaniu */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: rgba(14, 22, 23, 0.75);   /* półprzezroczysty ciemny */
+  backdrop-filter: blur(10px);           /* rozmycie tego, co pod spodem */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--bialy);
+}
+
+.naglowek__wnetrze {
+  display: flex;                    /* flexbox: układa elementy w rzędzie */
+  justify-content: space-between;   /* logo z lewej, menu z prawej */
+  align-items: center;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  gap: 20px;
+}
+
+.logo img { height: 38px; width: auto; }
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.menu a:not(.przycisk):hover { color: var(--turkus); }
+
+/* Przycisk ☰ – domyślnie ukryty (pokazujemy go tylko na telefonie) */
+.menu-przycisk {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--bialy);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+/* ---------- 5. HERO ---------- */
+.hero {
+  /* Ciemny motyw ekranu startowego z turkusową poświatą */
+  background:
+    radial-gradient(circle at 85% 20%, rgba(1, 134, 137, 0.35), transparent 50%),
+    var(--czarny);
+  color: var(--bialy);
+
+  /* Hero zajmuje cały ekran (100vh = 100% wysokości okna).
+     Nagłówek leży NA nim, dlatego górny padding robi miejsce na nagłówek. */
+  min-height: 100vh;
+  min-height: 100svh;       /* svh: poprawna wysokość na telefonach */
+  display: flex;
+  align-items: center;      /* treść wyśrodkowana w pionie */
+  padding: 110px 0 60px;
+}
+
+.hero h1 { max-width: 800px; }
+
+/* Główny napis powitalny – wjeżdża płynnie z dołu po wejściu na stronę */
+.powitanie {
+  animation: wjazd 0.8s ease-out both;
+}
+
+/* Pierwsze zdanie opisu (hasło firmy) – białe i pogrubione */
+.hero__opis strong {
+  color: var(--bialy);
+  font-weight: 600;
+}
+
+/* @keyframes = przepis na animację: od (from) → do (to) */
+@keyframes wjazd {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Osoby z włączonym "ogranicz ruch" zobaczą napis bez animacji */
+@media (prefers-reduced-motion: reduce) {
+  .powitanie { animation: none; }
+}
+
+/* Przycisk z obramowaniem na ciemnym tle: biały napis */
+.hero .przycisk--obrys { color: var(--bialy); }
+
+.hero__opis {
+  max-width: 620px;
+  color: #b7c6c7;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.hero__przyciski {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ---------- 6. SEKCJE OGÓLNIE ---------- */
+/* Każda sekcja zajmuje co najmniej cały ekran, a treść jest wyśrodkowana w pionie.
+   Górny padding (110px) robi miejsce na nagłówek, który leży na sekcji. */
+.sekcja {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 96px 0 32px;
+}
+
+.sekcja--ciemna {
+  background: var(--czarny);
+  color: var(--bialy);
+}
+
+/* Sekcja kontaktu – w kolorze akcentu (pomarańczowym), jak przyciski kontaktowe */
+.sekcja--akcent {
+  background: var(--akcent);
+  color: var(--bialy);
+}
+
+/* Biały przycisk z adresem e-mail: napis w kolorze akcentu */
+.sekcja--akcent .przycisk--bialy { color: var(--akcent); }
+.sekcja--akcent .przycisk--bialy:hover { color: var(--bialy); }
+
+/* ---------- 7. KARTY USŁUG ---------- */
+.karty {
+  display: grid;   /* grid: siatka – układa karty w kolumny */
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+.karta {
+  background: var(--bialy);
+  padding: 24px;
+  font-size: 0.95rem;
+  border-radius: var(--zaokraglenie);
+  box-shadow: var(--cien);
+  transition: transform 0.2s;
+}
+
+.karta:hover { transform: translateY(-6px); }
+
+.karta__ikona {
+  font-size: 1.6rem;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: var(--turkus-jasny);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.karta p { color: var(--szary); }
+
+/* Mała etykieta "Poziom 1 / 2 / 3" nad ikoną karty */
+.karta p.karta__poziom {
+  color: var(--turkus);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+/* Krótki tekst pod tytułem sekcji */
+.sekcja__wstep {
+  max-width: 640px;
+  color: var(--szary);
+  margin: -0.5rem 0 1.5rem;
+}
+
+/* ---------- 7b. BRANŻE (etykiety w rzędzie) ---------- */
+.branze {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.branze__tytul {
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.branze__lista {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;          /* etykiety przechodzą do nowej linii, gdy brak miejsca */
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Etykieta branży: biała, z cienką ramką i turkusowym "rombem" z przodu
+   (romb nawiązuje do skośnych cięć w literze K z logo) */
+.branze__lista li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bialy);
+  color: var(--czarny);
+  border: 1px solid #d5e3e3;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.branze__lista li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--turkus);
+  transform: rotate(45deg);   /* kwadrat obrócony o 45° = romb */
+  flex-shrink: 0;
+}
+
+.branze__lista li:hover {
+  border-color: var(--turkus);
+  color: var(--turkus-ciemny);
+}
+
+/* ---------- 8. KROKI WSPÓŁPRACY ---------- */
+.kroki {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.kroki li {
+  border-top: 3px solid var(--turkus);
+  padding-top: 20px;
+}
+
+.kroki__numer {
+  display: block;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--turkus);
+  margin-bottom: 6px;
+}
+
+.kroki p { color: #b7c6c7; }
+
+/* ---------- 9. DLACZEGO KLIKERO ---------- */
+.dwie-kolumny {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 50px;
+  align-items: center;
+}
+
+.dwie-kolumny p { color: var(--szary); }
+
+.lista-zalet {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.lista-zalet li {
+  background: var(--bialy);
+  padding: 18px 22px 18px 56px;
+  border-radius: var(--zaokraglenie);
+  box-shadow: var(--cien);
+  font-weight: 600;
+  position: relative;
+}
+
+.lista-zalet li::before {   /* znaczek ✓ dodany przez CSS */
+  content: "✓";
+  position: absolute;
+  left: 20px;
+  color: var(--turkus);
+  font-weight: 700;
+}
+
+/* ---------- 10. KONTAKT ---------- */
+/* Sekcja kontakt NIE zajmuje całego ekranu – jest niska (mniejsze odstępy góra/dół) */
+.sekcja--akcent {
+  min-height: auto;
+  display: block;
+  padding: 29px 0;   /* ok. 1/3,5 wysokości ostatniego ekranu (testowano 1/3 i 1/4) */
+}
+
+.kontakt { text-align: center; }
+.kontakt h2 { margin-bottom: 0.8rem; }
+.kontakt p { margin-bottom: 1.25rem; opacity: 0.9; }
+
+/* ---------- 10b. OSTATNI EKRAN: FAQ + KONTAKT + STOPKA ----------
+   Trzy elementy razem wypełniają dokładnie jeden ekran.
+   FAQ zajmuje całe miejsce, które zostaje nad kontaktem i stopką (flex: 1). */
+.ostatni-ekran {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sekcja--faq {
+  min-height: auto;   /* nie cały ekran – dzieli go z kontaktem i stopką */
+  flex: 1;
+}
+
+/* Lista pytań w dwóch kolumnach */
+.faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 14px 24px;
+  align-items: start;
+}
+
+/* Pojedyncze pytanie (element <details>) */
+.faq details {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--zaokraglenie);
+  transition: border-color 0.2s;
+}
+
+.faq details:hover,
+.faq details[open] {          /* [open] = gdy odpowiedź jest rozwinięta */
+  border-color: var(--turkus);
+}
+
+/* Pytanie (element <summary>), na które się klika */
+.faq summary {
+  list-style: none;            /* ukrywa domyślną strzałkę przeglądarki */
+  cursor: pointer;
+  padding: 16px 20px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+/* Znak "+" po prawej, który po otwarciu obraca się w "×" */
+.faq summary::after {
+  content: "+";
+  color: var(--turkus);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.faq details[open] summary::after { transform: rotate(45deg); }
+
+/* Odpowiedź */
+.faq details p {
+  padding: 0 20px 18px;
+  color: #b7c6c7;
+}
+
+/* Płynne wysuwanie odpowiedzi (działa w nowych przeglądarkach;
+   w starszych odpowiedź po prostu pojawi się bez animacji) */
+.faq { interpolate-size: allow-keywords; }
+
+.faq details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete;
+}
+
+.faq details[open]::details-content { block-size: auto; }
+
+/* ---------- 11. STOPKA ---------- */
+.stopka {
+  background: var(--czarny);
+  color: #8fa2a3;
+  padding: 30px 0;
+  font-size: 0.9rem;
+}
+
+.stopka__wnetrze {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.stopka__logo { height: 28px; width: auto; }
+
+/* ---------- 12. WERSJA NA TELEFON (RWD) ----------
+   @media = "zastosuj te style tylko, gdy ekran ma max 700px szerokości" */
+@media (max-width: 700px) {
+  /* Na telefonie: logo z lewej, przycisk ☰ z prawej */
+  .menu-przycisk { display: block; }
+
+  /* Menu ukryte, dopóki nie klikniesz ☰ */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;              /* tuż pod nagłówkiem */
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 20px 28px;
+    background: var(--czarny);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Klasę "menu-otwarte" dodaje JavaScript po kliknięciu ☰ */
+  .naglowek.menu-otwarte .menu { display: flex; }
+
+  .hero { padding: 100px 0 50px; }
+  .sekcja { padding: 100px 0 50px; }
+  .sekcja--akcent { padding: 25px 0; }
+  .faq { grid-template-columns: 1fr; }   /* na telefonie pytania w jednej kolumnie */
+  .stopka__wnetrze { flex-direction: column; text-align: center; }
+}

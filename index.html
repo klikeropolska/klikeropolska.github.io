@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!-- Informuje przeglądarkę, że to nowoczesny dokument HTML5 -->
+<html lang="pl">
+
+<head>
+  <!-- HEAD: informacje o stronie, których nie widać bezpośrednio na ekranie -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klikero – strony internetowe dla firm</title>
+  <meta name="description" content="Klikero tworzy strony internetowe dla firm z każdej branży: od prostych wizytówek po rozbudowane strony firmowe.">
+
+  <!-- Ikona w karcie przeglądarki (tzw. favicon) -->
+  <link rel="icon" href="img/ikona-k.png">
+
+  <!-- Czcionka z Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Podłączenie naszego arkusza stylów (CSS) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ===== NAGŁÓWEK: logo i menu ===== -->
+  <header class="naglowek">
+    <div class="kontener naglowek__wnetrze">
+      <a href="#start" class="logo">
+        <img src="img/logo-klikero-jasne.png" alt="Klikero">
+      </a>
+
+      <!-- Przycisk "hamburger" ☰ – widoczny tylko na telefonie -->
+      <button class="menu-przycisk" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+
+      <nav class="menu">
+        <a href="#uslugi">Oferta</a>
+        <a href="#proces">Jak pracujemy</a>
+        <a href="#dlaczego">Dlaczego Klikero</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt" class="przycisk przycisk--maly przycisk--akcent">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== SEKCJA HERO: pierwsze, co widzi odwiedzający ===== -->
+    <section class="hero" id="start">
+      <div class="kontener">
+        <p class="nadtytul">Strony, które się klikają</p>
+        <!-- Główny napis: powitanie (wjeżdża płynnie po wejściu na stronę) -->
+        <h1 class="powitanie">Witaj w <span class="akcent">Klikero!</span></h1>
+        <p class="hero__opis">
+          <strong>Tworzymy strony internetowe dla każdej branży.</strong>
+          Od prostej wizytówki po rozbudowaną stronę z wieloma podstronami. Zakres i stopień
+          zaawansowania dopasowujemy do Twoich potrzeb. Każda strona jest nowoczesna,
+          wygodna i sprawnie działa zarówno na komputerze, jak i na telefonie.
+        </p>
+        <div class="hero__przyciski">
+          <a href="#kontakt" class="przycisk przycisk--akcent">Porozmawiajmy o Twojej stronie</a>
+          <a href="#uslugi" class="przycisk przycisk--obrys">Zobacz ofertę</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SEKCJA USŁUGI ===== -->
+    <section class="sekcja" id="uslugi">
+      <div class="kontener">
+        <p class="nadtytul">Oferta</p>
+        <h2>Strona na miarę Twoich potrzeb</h2>
+        <p class="sekcja__wstep">
+          Nie każda firma potrzebuje tego samego. Wybierz opcję, która pasuje do Ciebie,
+          a jeśli nie wiesz, którą wybrać, doradzimy.
+        </p>
+
+        <div class="karty">
+          <article class="karta">
+            <p class="karta__poziom">Opcja 1</p>
+            <div class="karta__ikona">🏠</div>
+            <h3>Strona wizytówka</h3>
+            <p>Jedna przejrzysta strona z opisem firmy, ofertą i danymi kontaktowymi. Idealny start w internecie.</p>
+          </article>
+
+          <article class="karta">
+            <p class="karta__poziom">Opcja 2</p>
+            <div class="karta__ikona">🏢</div>
+            <h3>Rozbudowana strona firmowa</h3>
+            <p>Większa strona, w której każdy temat ma osobną zakładkę. Dla firm, które chcą pokazać więcej.</p>
+          </article>
+
+          <article class="karta">
+            <p class="karta__poziom">Opcja 3</p>
+            <div class="karta__ikona">🚀</div>
+            <h3>Projekt indywidualny</h3>
+            <p>Strona z dodatkowymi funkcjami dopasowanymi do Twojej działalności. Zakres ustalamy wspólnie.</p>
+          </article>
+
+          <article class="karta">
+            <p class="karta__poziom">Dodatkowo</p>
+            <div class="karta__ikona">✨</div>
+            <h3>Odświeżenie starej strony</h3>
+            <p>Masz stronę, która wygląda na przestarzałą? Nadamy jej nowoczesny wygląd i uporządkujemy treści.</p>
+          </article>
+        </div>
+
+        <!-- Przykładowe branże: pokazują, że tworzymy strony w każdej tematyce -->
+        <div class="branze">
+          <p class="branze__tytul">Tworzymy strony m.in. dla:</p>
+          <ul class="branze__lista">
+            <li>gastronomii</li>
+            <li>usług i rzemiosła</li>
+            <li>urody i zdrowia</li>
+            <li>budownictwa</li>
+            <li>sportu i rekreacji</li>
+            <li>handlu</li>
+            <li>kancelarii i biur</li>
+            <li>twórców i artystów</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SEKCJA PROCES: jak wygląda współpraca ===== -->
+    <section class="sekcja sekcja--ciemna" id="proces">
+      <div class="kontener">
+        <p class="nadtytul">Współpraca</p>
+        <h2>Jak pracujemy</h2>
+
+        <ol class="kroki">
+          <li>
+            <span class="kroki__numer">01</span>
+            <h3>Rozmowa</h3>
+            <p>Poznajemy Twoją firmę, klientów i cele strony.</p>
+          </li>
+          <li>
+            <span class="kroki__numer">02</span>
+            <h3>Projekt</h3>
+            <p>Przygotowujemy wygląd strony i pokazujemy go do akceptacji.</p>
+          </li>
+          <li>
+            <span class="kroki__numer">03</span>
+            <h3>Budowa</h3>
+            <p>Tworzymy stronę i wprowadzamy Twoje poprawki.</p>
+          </li>
+          <li>
+            <span class="kroki__numer">04</span>
+            <h3>Start</h3>
+            <p>Publikujemy stronę w internecie pod Twoim adresem.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== SEKCJA DLACZEGO KLIKERO ===== -->
+    <section class="sekcja" id="dlaczego">
+      <div class="kontener dwie-kolumny">
+        <div>
+          <p class="nadtytul">Dlaczego Klikero</p>
+          <h2>Prosto, przyjaźnie i bez technicznego żargonu</h2>
+          <p>
+            Nie musisz znać się na technologii. Wszystko tłumaczymy zwykłym językiem,
+            a Ty na każdym etapie wiesz, co się dzieje z Twoją stroną.
+          </p>
+        </div>
+        <ul class="lista-zalet">
+          <li>Indywidualny projekt dopasowany do Twojej firmy</li>
+          <li>Sprawnie działająca strona</li>
+          <li>Estetyczny wygląd na wszystkich urządzeniach</li>
+          <li>Bezpośredni kontakt, bez pośredników</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== OSTATNI EKRAN: FAQ + kontakt + stopka razem zajmują jeden ekran ===== -->
+  <div class="ostatni-ekran">
+
+    <!-- ===== SEKCJA FAQ (najczęściej zadawane pytania) ===== -->
+    <section class="sekcja sekcja--ciemna sekcja--faq" id="faq">
+      <div class="kontener">
+        <p class="nadtytul">FAQ</p>
+        <h2>Najczęściej zadawane pytania</h2>
+
+        <!-- <details> + <summary> = gotowy element HTML, który rozwija się po kliknięciu.
+             Wspólna nazwa name="faq" sprawia, że naraz otwarta jest tylko jedna odpowiedź. -->
+        <div class="faq">
+          <details name="faq">
+            <summary>Ile trwa stworzenie strony?</summary>
+            <p>To zależy od wybranej opcji. Prostą wizytówkę wykonujemy w ciągu 7 dni, a rozbudowaną stronę w ciągu 14 dni. Dokładny termin podajemy po pierwszej rozmowie.</p>
+          </details>
+
+          <details name="faq">
+            <summary>Ile kosztuje strona internetowa?</summary>
+            <p>Cena zależy od wybranej opcji i zakresu prac. Po krótkiej rozmowie przygotujemy dla Ciebie bezpłatną, niezobowiązującą wycenę.</p>
+          </details>
+
+          <details name="faq">
+            <summary>Co muszę przygotować?</summary>
+            <p>Najlepiej logo, krótki opis firmy, ofertę i zdjęcia. Jeśli czegoś nie masz, nic straconego – podpowiemy, co i jak przygotować.</p>
+          </details>
+
+          <details name="faq">
+            <summary>Czy pomożecie z domeną i hostingiem?</summary>
+            <p>Tak. Pomożemy wybrać adres strony (domenę) i miejsce na serwerze (hosting), a potem wszystko skonfigurujemy. Opłaty za nie wnosisz bezpośrednio u dostawcy.</p>
+          </details>
+
+          <details name="faq">
+            <summary>Czy mogę zgłaszać poprawki?</summary>
+            <p>Oczywiście. Na etapie projektu i budowy wprowadzamy Twoje uwagi, aż strona będzie wyglądać tak jak chcesz. Poprawki zgłoszone w ciągu 30 dni od opublikowania strony są darmowe.</p>
+          </details>
+
+          <details name="faq">
+            <summary>Co, jeśli po publikacji zechcę coś zmienić?</summary>
+            <p>Wystarczy, że do nas napiszesz, a zmiany, np. w tekstach czy zdjęciach, wprowadzimy za Ciebie. W ciągu 30 dni od publikacji robimy to bezpłatnie, a później każdą zmianę wyceniamy indywidualnie.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SEKCJA KONTAKT ===== -->
+    <section class="sekcja sekcja--akcent" id="kontakt">
+      <div class="kontener kontakt">
+        <h2>Porozmawiajmy o Twojej stronie</h2>
+        <p>Napisz kilka słów o swojej firmie. Odpowiemy z propozycją rozwiązania.</p>
+        <!-- Adres firmowy (na razie Gmail; docelowo adres w domenie klikero.pl) -->
+        <a href="mailto:klikeropolska@gmail.com" class="przycisk przycisk--bialy">klikeropolska@gmail.com</a>
+      </div>
+    </section>
+
+    <!-- ===== STOPKA ===== -->
+    <footer class="stopka">
+      <div class="kontener stopka__wnetrze">
+        <img src="img/logo-klikero-jasne.png" alt="Klikero" class="stopka__logo">
+        <p>© Klikero. Wszelkie prawa zastrzeżone.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript: obsługa menu na telefonie -->
+  <script src="js/menu.js"></script>
+  <!-- JavaScript: przewijanie sekcjami (jak slajdy) na komputerze -->
+  <script src="js/przewijanie.js"></script>
+
+</body>
+
+</html>

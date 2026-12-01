@@ -1,0 +1,7 @@
+# Pliki, których Git ma NIE zapamiętywać
+# (prywatne ustawienia lokalne – nie są częścią strony)
+.claude/settings.local.json
+
+# Prywatne notatki projektu dla Claude – zostają tylko na tym komputerze,
+# nie trafiają do publicznego repozytorium na GitHubie
+CLAUDE.md
