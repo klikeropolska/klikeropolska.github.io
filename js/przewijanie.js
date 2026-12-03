@@ -10,6 +10,27 @@ const mniejRuchu = window.matchMedia('(prefers-reduced-motion: reduce)'); // ust
 let zablokowane = false;     // czy trwa właśnie przejście do sekcji
 let ostatniRuch = 0;         // kiedy ostatnio poruszono kółkiem / palcem
 
+// ---------- WYSOKOŚĆ EKRANU ----------
+// Mierzymy dokładną wysokość okna i podajemy ją do CSS jako --ekran.
+// Dzięki temu każda sekcja ma DOKŁADNIE wysokość ekranu – także na telefonie,
+// gdzie pasek adresu przeglądarki zmienia dostępne miejsce.
+function ustawWysokoscEkranu() {
+  document.documentElement.style.setProperty('--ekran', window.innerHeight + 'px');
+}
+ustawWysokoscEkranu();
+
+window.addEventListener('resize', () => {
+  ustawWysokoscEkranu();
+  // Po zmianie rozmiaru "dosuwamy" stronę do najbliższego początku sekcji,
+  // żeby na górze/dole ekranu nie został pasek sąsiedniej sekcji
+  if (trwaAnimacja || startDotykuY !== null) return;
+  const y = window.scrollY;
+  const najblizszy = przystanki().reduce((a, b) => (Math.abs(b - y) < Math.abs(a - y) ? b : a));
+  if (Math.abs(najblizszy - y) < window.innerHeight * 0.3) {
+    window.scrollTo({ top: najblizszy, behavior: 'instant' });
+  }
+});
+
 // Lista "przystanków": początki sekcji + sam dół strony (kontakt i stopka)
 function przystanki() {
   const sekcje = document.querySelectorAll('.hero, .sekcja:not(.sekcja--akcent)');
@@ -61,12 +82,38 @@ window.addEventListener('wheel', (zdarzenie) => {
 }, { passive: false });
 
 // ---------- PALEC (telefon / tablet) ----------
+// Na telefonie ZAWSZE sami przewijamy stronę (bez "rozpędu" przeglądarki),
+// dlatego jedno przesunięcie nigdy nie zjedzie za daleko.
 let startDotykuY = null;   // gdzie palec dotknął ekranu
+let startDotykuX = null;
 let decyzja = null;        // null = jeszcze nie wiadomo, 'zwykle' = zwykłe przewijanie, albo { cel, wDol }
 
+// Cel dla palca: następna sekcja, a jeśli sekcja jest wyższa niż ekran –
+// przesuwamy o ok. 85% ekranu (żeby dało się ją doczytać).
+function znajdzCelDotyk(wDol) {
+  const cel = znajdzCel(wDol);
+  if (cel !== null) return cel;
+
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if ((wDol && y >= max - 2) || (!wDol && y <= 2)) return null; // początek / koniec strony
+
+  const krok = Math.round(window.innerHeight * 0.85);
+  const lista = przystanki();
+  // nie przeskakujemy dalej niż do najbliższego przystanku
+  const granica = wDol ? lista.find((p) => p > y + 5) : [...lista].reverse().find((p) => p < y - 5);
+  let nowy = wDol ? y + krok : y - krok;
+  if (granica !== undefined) nowy = wDol ? Math.min(nowy, granica) : Math.max(nowy, granica);
+  return Math.max(0, Math.min(max, nowy));
+}
+
 window.addEventListener('touchstart', (zdarzenie) => {
-  if (zdarzenie.touches.length !== 1) return; // dwa palce = powiększanie, nie ruszamy
+  if (zdarzenie.touches.length !== 1) { // dwa palce = powiększanie, nie ruszamy
+    startDotykuY = null;
+    return;
+  }
   startDotykuY = zdarzenie.touches[0].clientY;
+  startDotykuX = zdarzenie.touches[0].clientX;
   decyzja = null;
 }, { passive: true });
 
@@ -80,12 +127,14 @@ window.addEventListener('touchmove', (zdarzenie) => {
   }
 
   const przesuniecie = startDotykuY - zdarzenie.touches[0].clientY; // > 0 = palec w górę = strona w dół
+  const wBok = startDotykuX - zdarzenie.touches[0].clientX;
 
   // Decyzję podejmujemy, gdy palec przesunie się choć trochę
   if (decyzja === null) {
-    if (Math.abs(przesuniecie) < 8) return;
+    if (Math.abs(przesuniecie) < 8 && Math.abs(wBok) < 8) return;
+    if (Math.abs(wBok) > Math.abs(przesuniecie)) { decyzja = 'zwykle'; return; } // ruch w bok
     const wDol = przesuniecie > 0;
-    const cel = znajdzCel(wDol);
+    const cel = znajdzCelDotyk(wDol);
     decyzja = cel === null ? 'zwykle' : { cel, wDol };
   }
 
@@ -106,15 +155,21 @@ window.addEventListener('touchend', (zdarzenie) => {
 
 // Własna płynna animacja przewijania (nie da się jej przypadkiem przerwać)
 let trwaAnimacja = false;
+let celAnimacji = 0;
+let startAnimacji = 0;
+const CZAS_ANIMACJI = 650; // ms
+
 function animujDo(cel) {
   const start = window.scrollY;
   const roznica = cel - start;
-  const czas = 650; // ms
   const t0 = performance.now();
   trwaAnimacja = true;
+  celAnimacji = cel;
+  startAnimacji = Date.now();
 
   function klatka(t) {
-    const postep = Math.min((t - t0) / czas, 1);
+    if (!trwaAnimacja) return; // animację zakończyło już zabezpieczenie
+    const postep = Math.min((t - t0) / CZAS_ANIMACJI, 1);
     // "easeInOutCubic" – powolny start, szybki środek, łagodne hamowanie
     const e = postep < 0.5 ? 4 * postep ** 3 : 1 - (-2 * postep + 2) ** 3 / 2;
     window.scrollTo({ top: start + roznica * e, behavior: 'instant' });
@@ -124,8 +179,14 @@ function animujDo(cel) {
   requestAnimationFrame(klatka);
 }
 
-// Odblokowanie: gdy animacja się skończyła i kółko/palec "ucichły" na 250 ms
 setInterval(() => {
+  // Zabezpieczenie: gdy przeglądarka wstrzyma animację (np. przełączenie aplikacji),
+  // po chwili kończymy ją sami – inaczej przewijanie zostałoby zablokowane na zawsze
+  if (trwaAnimacja && Date.now() - startAnimacji > CZAS_ANIMACJI + 400) {
+    trwaAnimacja = false;
+    window.scrollTo({ top: celAnimacji, behavior: 'instant' });
+  }
+  // Odblokowanie: gdy animacja się skończyła i kółko/palec "ucichły" na 250 ms
   if (!zablokowane || trwaAnimacja) return;
   if (Date.now() - ostatniRuch > 250) zablokowane = false;
 }, 50);

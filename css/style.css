@@ -186,7 +186,7 @@ h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
   /* Hero zajmuje cały ekran (100vh = 100% wysokości okna).
      Nagłówek leży NA nim, dlatego górny padding robi miejsce na nagłówek. */
   min-height: 100vh;
-  min-height: 100svh;       /* svh: poprawna wysokość na telefonach */
+  min-height: var(--ekran, 100svh);  /* --ekran = dokładna wysokość okna, mierzona w JS */
   display: flex;
   align-items: center;      /* treść wyśrodkowana w pionie */
   padding: 110px 0 60px;
@@ -237,7 +237,7 @@ h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
    Górny padding (110px) robi miejsce na nagłówek, który leży na sekcji. */
 .sekcja {
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: var(--ekran, 100svh);
   display: flex;
   align-items: center;
   padding: 96px 0 32px;
@@ -428,7 +428,7 @@ h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
    FAQ zajmuje całe miejsce, które zostaje nad kontaktem i stopką (flex: 1). */
 .ostatni-ekran {
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: var(--ekran, 100svh);
   display: flex;
   flex-direction: column;
 }
@@ -555,7 +555,10 @@ h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
 
   /* Oferta: kafelki 2 × 2, sam tytuł z ikoną; opis wysuwa się po dotknięciu */
   .sekcja__wstep { font-size: 0.9rem; margin: -0.3rem 0 1rem; }
-  .karty { grid-template-columns: 1fr 1fr; gap: 10px; }
+  /* minmax(0, 1fr) = kolumny nie mogą się rozepchnąć przez długie słowa */
+  .karty { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .karta { min-width: 0; }
+  .karta h3 { overflow-wrap: break-word; }
   .karta {
     padding: 14px;
     position: relative;
@@ -605,6 +608,17 @@ h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
   /* Ostatni ekran: FAQ + kontakt + stopka razem na jednym ekranie */
   .sekcja--faq { padding: 84px 0 20px; }
   .faq { grid-template-columns: 1fr; gap: 6px; }   /* pytania w jednej kolumnie */
+
+  /* FAQ wypełnia cały dostępny ekran: pytania rozsuwają się równomiernie,
+     zamiast zostawiać puste miejsce u góry i na dole */
+  .sekcja--faq { align-items: stretch; }
+  .sekcja--faq .kontener { display: flex; flex-direction: column; }
+  .sekcja--faq .faq {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+  }
   .faq summary { padding: 9px 16px; font-size: 0.9rem; }
   .faq details p { font-size: 0.9rem; padding: 0 16px 14px; }
 
@@ -630,4 +644,62 @@ h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
   .faq summary { padding: 6px 14px; font-size: 0.85rem; }
   .sekcja--akcent { padding: 12px 0; }
   .kontakt p { margin-bottom: 0.6rem; }
+}
+
+/* Telefon z widocznym paskiem adresu (realnie ok. 600–700 px wysokości okna) */
+@media (max-width: 700px) and (max-height: 700px) {
+  h2 { font-size: 1.35rem; margin-bottom: 0.7rem; }
+  .nadtytul { font-size: 0.75rem; margin-bottom: 0.3rem; }
+
+  /* Ekran startowy */
+  .hero h1.powitanie { font-size: clamp(2.3rem, 11vw, 2.8rem); margin-bottom: 0.8rem; }
+  .hero__opis { font-size: 0.92rem; margin-bottom: 1.1rem; }
+  .hero .przycisk { padding: 11px 24px; }
+
+  /* Oferta: ikona obok tytułu – kafelek jest niższy */
+  .karta {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+  }
+  .karta p.karta__poziom,
+  .karta p:not(.karta__poziom) { grid-column: 1 / -1; }
+  .karta__ikona { margin-bottom: 0; width: 30px; height: 30px; font-size: 1rem; }
+  .karta h3 { font-size: 0.8rem; }
+
+  /* Branże: zwarta lista bez ramek (romb zostaje) */
+  .branze { margin-top: 12px; }
+  .branze__tytul { font-size: 0.82rem; margin-bottom: 6px; }
+  .branze__lista { gap: 4px 14px; }
+  .branze__lista li {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.78rem;
+    gap: 6px;
+  }
+
+  /* Ostatni ekran */
+  #faq h2 { font-size: 1.2rem; }       /* nagłówek FAQ w jednej linii */
+  .faq summary { padding: 5px 14px; font-size: 0.82rem; }
+  .kontakt h2 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+  .kontakt p { font-size: 0.8rem; margin-bottom: 0.5rem; }
+  .kontakt .przycisk { padding: 10px 22px; }
+}
+
+/* Bardzo wąskie i niskie telefony: ikona nad tytułem (obok brakuje miejsca na długie słowa) */
+@media (max-width: 400px) and (max-height: 700px) {
+  .karta { display: block; }
+  .karta__ikona { margin-bottom: 4px; width: 28px; height: 28px; }
+}
+
+/* Bardzo niskie ekrany (ok. 600 px): ostatnie oszczędności miejsca */
+@media (max-width: 700px) and (max-height: 620px) {
+  .hero, .sekcja { padding: 72px 0 10px; }
+  .sekcja--faq { padding: 72px 0 8px; }
+  .sekcja__wstep { display: none; }          /* krótki wstęp oferty pomijamy */
+  .faq summary { padding: 4px 12px; }
+  .sekcja--akcent { padding: 10px 0; }
+  .stopka { padding: 10px 0; }
 }
